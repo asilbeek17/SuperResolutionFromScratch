@@ -1,0 +1,27 @@
+experiment: {name: srcnn_x4, out_dir: experiments, seed: 0}
+model: {name: srcnn, scale: 4, residual: false}
+data:
+  train_dir: data/DIV2K/DIV2K_train_HR      # or the extracted sub-images folder (see README)
+  val_dir: data/DIV2K/DIV2K_valid_HR
+  degradation: bicubic
+  repeat: 20
+  num_workers: 8
+  val_crop: 512
+  val_limit: 100
+train:
+  mode: psnr
+  batch_size: 32
+  lr_patch: 32
+  iterations: 300000
+  lr: 1.0e-4
+  min_lr: 1.0e-6
+  schedule: cosine
+  warmup: 1000
+  grad_clip: 1.0
+  amp: auto
+  ema: true
+  ema_decay: 0.999
+  val_freq: 5000
+  save_freq: 10000
+  log_freq: 100
+loss: {pixel_weight: 1.0}

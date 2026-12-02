@@ -1,0 +1,38 @@
+# Ablation: L1 + perceptual loss only (no adversarial term).
+experiment: {name: esrgan_perceptual_only_x4, out_dir: experiments, seed: 0}
+model: {name: rrdbnet, scale: 4, nf: 64, nb: 23, gc: 32}
+discriminator: {name: vgg_d, nf: 64}
+data:
+  train_dir: data/DIV2K/DIV2K_train_HR
+  val_dir: data/DIV2K/DIV2K_valid_HR
+  degradation: bicubic          # set to 'realistic' for blind / real-world SR (use a separate experiment name)
+  repeat: 20
+  num_workers: 8
+  val_crop: 512
+  val_limit: 100
+train:
+  mode: gan
+  pretrain: experiments/rrdb_psnr_x4/checkpoints/best.pth
+  batch_size: 16
+  lr_patch: 32                  # 128x128 HR crops; raise to 48 if you have the VRAM
+  iterations: 200000
+  lr: 1.0e-4
+  lr_d: 1.0e-4
+  schedule: multistep
+  milestones: [50000, 100000, 150000]
+  gamma: 0.5
+  warmup: 0
+  grad_clip: 0
+  amp: auto
+  ema: true
+  ema_decay: 0.999
+  val_freq: 5000
+  save_freq: 5000
+  snapshot_freq: 25000
+  keep_last: 4
+  log_freq: 100
+loss:
+  pixel_weight: 0.01
+  perceptual_weight: 1.0
+  gan_weight: 0.0
+  vgg_pretrained: true

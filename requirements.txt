@@ -1,0 +1,15 @@
+torch>=2.1
+torchvision>=0.16
+numpy
+pillow
+opencv-python
+pyyaml
+matplotlib
+tqdm
+tensorboard
+# optional
+lpips        # perceptual metric used by evaluate.py --lpips
+gradio>=4    # demo.py
+# dev / tests
+pytest
+scikit-image
